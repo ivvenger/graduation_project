@@ -31,6 +31,16 @@ kubectl wait --for=condition=Ready nodes --all --timeout=3m
 kubectl get nodes -o wide
 ```
 
+Если в Lima 2.2.1 повторяется `vsock forwarder accept error`, а `limactl shell` возвращает `Connection refused`, переключи SSH существующей ВМ на сетевое соединение:
+
+```bash
+limactl stop diploma-k3s &&
+limactl edit --set '.ssh.overVsock = false' diploma-k3s &&
+limactl start diploma-k3s
+```
+
+Проверь узел из гостевой системы командой `limactl shell diploma-k3s sudo k3s kubectl get nodes`. После появления статуса `Ready` задай `KUBECONFIG` в терминале macOS, как показано выше, и повтори `kubectl get nodes` с Mac.
+
 Для следующих запусков используй `limactl start diploma-k3s`. В новой вкладке повтори команду `export KUBECONFIG=...` выше перед работой с kubectl или Helm.
 
 ### 3. PostgreSQL
